@@ -1,0 +1,1792 @@
+/* =====================================================
+   BASIC
+===================================================== */
+
+/* =====================================================
+   VIDEO BACKGROUND
+===================================================== */
+
+#videoBackground {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background: #050005;
+}
+
+/* Dark cinematic layer over video */
+
+#videoOverlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            rgba(5, 0, 5, 0.48),
+            rgba(5, 0, 5, 0.62)
+        );
+
+    backdrop-filter: blur(1px);
+}
+:root {
+    --primary: #ff477e;
+    --gold: #bf953f;
+    --galaxy-dark: #050005;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: var(--galaxy-dark);
+    color: white;
+
+    font-family: 'Quicksand', sans-serif;
+
+    overflow: hidden;
+
+    user-select: none;
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+canvas {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+#musicBtn {
+
+    position: fixed;
+
+    right: 18px;
+    top: 18px;
+
+    z-index: 10000;
+
+    background: rgba(255, 71, 126, 0.15);
+
+    color: white;
+
+    border: 1px solid var(--gold);
+
+    padding: 10px 16px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+}
+
+#musicBtn:hover {
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   AUTH SCREEN
+===================================================== */
+
+#auth-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    background:
+        radial-gradient(
+            circle,
+            #1a000a,
+            #000
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+}
+
+
+.heart-portal {
+
+    width: 90%;
+
+    max-width: 550px;
+
+    padding: 35px;
+
+    background:
+        rgba(255, 71, 126, 0.05);
+
+    border: 2px solid var(--gold);
+
+    border-radius: 40px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 50px
+        rgba(191, 149, 63, 0.4);
+
+}
+
+
+.portal-heart {
+
+    font-size: 4rem;
+
+    animation: pulse 1.5s infinite;
+}
+
+
+.heart-portal h2 {
+
+    font-family: 'Dancing Script';
+
+    color: var(--gold);
+
+    font-size: 2.2rem;
+}
+
+
+.heart-portal p {
+
+    font-size: 0.95rem;
+
+    line-height: 1.7;
+
+    color: #ffb3c6;
+
+    margin: 20px 0;
+}
+
+
+#passcode {
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    border: 2px solid var(--gold);
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    color: white;
+
+    font-size: 2rem;
+
+    text-align: center;
+
+    width: 160px;
+
+    outline: none;
+
+    letter-spacing: 5px;
+}
+
+
+#wrongCode {
+
+    display: none;
+
+    color: #ff477e;
+
+    margin-top: 15px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+#container {
+
+    position: relative;
+
+    z-index: 10;
+
+    height: 100vh;
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+#card-wrap {
+
+    max-width: 700px;
+
+    padding: 20px;
+}
+
+
+#badge {
+
+    color: var(--primary);
+
+    font-weight: bold;
+
+    border: 1px solid var(--primary);
+
+    border-radius: 20px;
+
+    padding: 5px 15px;
+
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    text-transform: uppercase;
+}
+
+
+#title {
+
+    font-family: 'Dancing Script';
+
+    font-size: 3rem;
+
+    color: white;
+
+    margin: 10px 0;
+}
+
+
+#desc {
+
+    font-size: 1.3rem;
+
+    line-height: 1.7;
+
+    color: #ffd6e0;
+
+}
+
+
+/* =====================================================
+   TRANSITIONS
+===================================================== */
+
+.t-zoom {
+    animation: tZoom 0.8s forwards;
+}
+
+.t-flip {
+    animation: tFlip 0.8s forwards;
+}
+
+.t-slide {
+    animation: tSlide 0.8s forwards;
+}
+
+.t-rotate {
+    animation: tRotate 0.8s forwards;
+}
+
+
+@keyframes tZoom {
+
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+@keyframes tFlip {
+
+    from {
+        transform: rotateY(90deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotateY(0);
+        opacity: 1;
+    }
+}
+
+
+@keyframes tSlide {
+
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+@keyframes tRotate {
+
+    from {
+        transform: rotate(-180deg) scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   HEART
+===================================================== */
+
+#core-trigger {
+
+    margin-top: 25px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+.heart-orb {
+
+    width: 95px;
+
+    height: 95px;
+
+    background: var(--primary);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 2.8rem;
+
+    cursor: pointer;
+
+    animation: pulse 1.5s infinite;
+
+    box-shadow:
+        0 0 35px
+        rgba(255, 71, 126, 0.7);
+}
+
+
+#core-trigger small {
+
+    margin-top: 10px;
+
+    color: #ffb3c6;
+}
+
+
+@keyframes pulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================================
+   NO BUTTON
+===================================================== */
+
+#noBtn {
+
+    position: absolute;
+
+    padding: 10px 20px;
+
+    background: white;
+
+    color: var(--primary);
+
+    border: none;
+
+    border-radius: 20px;
+
+    display: none;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    z-index: 100;
+}
+
+
+/* =====================================================
+   GIFT
+===================================================== */
+
+#mystery-gift {
+
+    font-size: 9rem;
+
+    cursor: pointer;
+
+    display: none;
+
+    animation: giftPulse 1.2s infinite;
+}
+
+
+@keyframes giftPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+#cake-zone {
+
+    display: none;
+
+    position: relative;
+
+    width: 300px;
+
+    height: 350px;
+
+    cursor: crosshair;
+
+    margin-top: 20px;
+
+    touch-action: none;
+}
+
+
+.tier {
+
+    border: 4px solid #fff;
+
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    transition: 1s all;
+}
+
+
+.tier-1 {
+
+    width: 260px;
+
+    height: 120px;
+
+    bottom: 0;
+
+    background:
+        linear-gradient(
+            #ff3366,
+            #ff5e7e
+        );
+
+    border-radius: 20px 20px 5px 5px;
+}
+
+
+.tier-2 {
+
+    width: 180px;
+
+    height: 100px;
+
+    bottom: 120px;
+
+    background:
+        linear-gradient(
+            #ffcc00,
+            #ffdb4d
+        );
+
+    border-radius: 20px 20px 5px 5px;
+}
+
+
+.candle {
+
+    width: 15px;
+
+    height: 50px;
+
+    background: #00ffcc;
+
+    position: absolute;
+
+    bottom: 220px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 5px;
+}
+
+
+.flame {
+
+    width: 20px;
+
+    height: 30px;
+
+    background: orange;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    top: -35px;
+
+    left: -3px;
+
+    box-shadow: 0 0 20px orange;
+
+    animation: flicker 0.1s infinite;
+}
+
+
+@keyframes flicker {
+
+    from {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+#knife {
+
+    position: absolute;
+
+    width: 80px;
+
+    height: 20px;
+
+    background:
+        linear-gradient(
+            to right,
+            #777,
+            #fff
+        );
+
+    border-radius: 0 15px 15px 0;
+
+    z-index: 100;
+
+    box-shadow: 0 0 20px white;
+
+    pointer-events: none;
+
+    transform: rotate(-30deg);
+
+    left: 50%;
+
+    top: 50%;
+}
+
+
+.cake-cut .tier-2 {
+
+    transform:
+        translate(-140%, 60px)
+        rotate(-25deg);
+
+    opacity: 0;
+}
+
+
+.cake-cut .tier-1 {
+
+    transform:
+        translate(40%, 60px)
+        rotate(25deg);
+
+    opacity: 0;
+}
+
+
+.cake-message {
+
+    position: absolute;
+
+    bottom: -80px;
+
+    width: 100%;
+
+    color: var(--gold);
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   IAS
+===================================================== */
+
+#ias-section {
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #3d2b1f,
+            #000
+        );
+
+    padding: 40px;
+
+    border-radius: 30px;
+
+    border: 4px solid var(--gold);
+
+    box-shadow:
+        0 0 60px
+        rgba(191,149,63,0.7);
+
+    max-width: 550px;
+}
+
+
+.ias-crown {
+
+    font-size: 4rem;
+}
+
+
+.ias-text-main {
+
+    font-family: 'Playfair Display';
+
+    font-weight: bold;
+
+    color: #fcf6ba;
+
+    font-size: 1.4rem;
+
+    line-height: 1.8;
+
+    text-shadow:
+        0 0 10px
+        rgba(191,149,63,0.8);
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.btn-action {
+
+    background: var(--primary);
+
+    color: white;
+
+    border: none;
+
+    padding: 16px 40px;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    margin-top: 25px;
+
+    font-size: 1rem;
+
+    transition: 0.3s;
+}
+
+
+.btn-action:hover {
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 25px
+        rgba(255,71,126,0.6);
+}
+
+
+/* =====================================================
+   QUESTIONS
+===================================================== */
+
+#question-box {
+
+    display: none;
+
+    width: 100%;
+
+    max-width: 450px;
+
+    margin-top: 25px;
+}
+
+
+.question-heart {
+
+    font-size: 3rem;
+}
+
+
+#q-text {
+
+    font-size: 1.5rem;
+
+    margin-bottom: 20px;
+
+    color: var(--primary);
+
+    font-weight: bold;
+
+    line-height: 1.5;
+}
+
+
+#answerInput {
+
+    width: 100%;
+
+    background:
+        rgba(255,255,255,0.1);
+
+    border: 2px solid var(--primary);
+
+    padding: 18px;
+
+    color: white;
+
+    border-radius: 15px;
+
+    font-size: 1.2rem;
+
+    outline: none;
+}
+
+
+/* =====================================================
+   DELIVERY
+===================================================== */
+
+#delivery-zone {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    display: none;
+}
+
+
+#parrot {
+
+    position: absolute;
+
+    font-size: 6rem;
+
+    left: -180px;
+
+    top: 30%;
+
+    transition: 3.5s left;
+
+    cursor: pointer;
+}
+
+
+#parrot span {
+
+    font-size: 1.5rem;
+}
+
+
+#scroll {
+
+    position: fixed;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    width: 85%;
+
+    max-width: 550px;
+
+    max-height: 75vh;
+
+    background: #fff9e6;
+
+    color: #2c1810;
+
+    padding: 40px;
+
+    border: 4px solid var(--gold);
+
+    overflow-y: auto;
+
+    transition: 1s transform;
+
+    z-index: 6000;
+
+    text-align: left;
+
+    border-radius: 10px;
+}
+
+
+#scroll.open {
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+
+.letter-content {
+
+    font-weight: 600;
+
+    font-style: italic;
+
+    line-height: 1.9;
+
+    white-space: pre-line;
+}
+
+
+.reward-button {
+
+    display: none;
+
+    width: 100%;
+}
+
+
+/* =====================================================
+   AWARDS
+===================================================== */
+
+#reward-zone {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 7000;
+
+    background: black;
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+
+.award-heading {
+
+    font-family: 'Dancing Script';
+
+    color: var(--gold);
+
+    font-size: 2.5rem;
+
+    margin-bottom: 20px;
+}
+
+
+.award-card {
+
+    width: 90%;
+
+    max-width: 400px;
+
+    border: 2px solid var(--gold);
+
+    border-radius: 25px;
+
+    padding: 40px;
+
+    background:
+        rgba(255,255,255,0.05);
+
+    text-align: center;
+}
+
+
+#aw-icon {
+
+    font-size: 5rem;
+
+    margin-bottom: 20px;
+}
+
+
+#aw-title {
+
+    font-family: 'Playfair Display';
+
+    color: var(--gold);
+
+    font-size: 1.8rem;
+
+    margin-bottom: 15px;
+}
+
+
+#aw-desc {
+
+    color: #ffb3c6;
+
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .heart-portal {
+
+        padding: 25px;
+
+        border-radius: 30px;
+    }
+
+
+    .heart-portal h2 {
+
+        font-size: 1.8rem;
+    }
+
+
+    .heart-portal p {
+
+        font-size: 0.85rem;
+
+        max-height: 45vh;
+
+        overflow-y: auto;
+    }
+
+
+    #title {
+
+        font-size: 2.4rem;
+    }
+
+
+    #desc {
+
+        font-size: 1.1rem;
+    }
+
+
+    .ias-section {
+
+        padding: 25px;
+    }
+
+
+    #ias-section {
+
+        padding: 25px;
+
+        width: 92%;
+    }
+
+
+    .ias-text-main {
+
+        font-size: 1.1rem;
+    }
+
+
+    #mystery-gift {
+
+        font-size: 7rem;
+    }
+
+
+    #scroll {
+
+        padding: 25px;
+
+        max-height: 80vh;
+    }
+
+
+    .award-card {
+
+        padding: 25px;
+    }
+
+
+    .award-heading {
+
+        font-size: 2rem;
+    }
+
+
+    #musicBtn {
+
+        right: 10px;
+
+        top: 10px;
+
+        font-size: 0.8rem;
+
+        padding: 8px 12px;
+    }
+}
+/* =====================================================
+   MAGICAL OPENING SCREEN
+===================================================== */
+
+#opening-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20000;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #300012 0%,
+            #090006 45%,
+            #000000 100%
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    text-align: center;
+}
+
+
+/* Stars */
+
+#opening-screen::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            white 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    opacity: 0.25;
+
+    animation: starMove 8s linear infinite;
+}
+
+
+@keyframes starMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-45px);
+    }
+}
+
+
+/* Tree */
+
+.heart-tree {
+
+    position: relative;
+
+    width: 380px;
+
+    height: 390px;
+
+    margin-top: -30px;
+
+    z-index: 2;
+}
+
+
+/* Glow behind tree */
+
+.tree-glow {
+
+    position: absolute;
+
+    width: 300px;
+
+    height: 300px;
+
+    left: 40px;
+
+    top: 20px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 71, 126, 0.35),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    animation: treeGlow 3s ease-in-out infinite;
+}
+
+
+@keyframes treeGlow {
+
+    0%,
+    100% {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+
+/* Tree trunk */
+
+.tree-trunk {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    left: 50%;
+
+    width: 45px;
+
+    height: 180px;
+
+    transform:
+        translateX(-50%)
+        perspective(100px)
+        rotateX(-3deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            #32100c,
+            #8a4932,
+            #35100c
+        );
+
+    border-radius:
+        50% 50% 15% 15%;
+
+    box-shadow:
+        0 0 20px rgba(120, 50, 30, 0.5);
+}
+
+
+/* Heart leaves */
+
+.tree-heart {
+
+    position: absolute;
+
+    z-index: 5;
+
+    font-size: 2rem;
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            rgba(255, 71, 126, 0.8)
+        );
+
+    animation:
+        heartFloat 2s ease-in-out infinite;
+}
+
+
+@keyframes heartFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:
+            drop-shadow(
+                0 0 7px
+                rgba(255, 71, 126, 0.6)
+            );
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px)
+            scale(1.15);
+
+        filter:
+            drop-shadow(
+                0 0 20px
+                rgba(255, 71, 126, 1)
+            );
+    }
+}
+
+
+/* Heart positions */
+
+.h1  { left: 175px; top: 20px; }
+.h2  { left: 125px; top: 35px; }
+.h3  { left: 225px; top: 40px; }
+.h4  { left: 80px; top: 70px; }
+.h5  { left: 160px; top: 65px; }
+.h6  { left: 260px; top: 75px; }
+.h7  { left: 40px; top: 115px; }
+.h8  { left: 110px; top: 105px; }
+.h9  { left: 190px; top: 105px; }
+.h10 { left: 285px; top: 115px; }
+.h11 { left: 70px; top: 150px; }
+.h12 { left: 145px; top: 145px; }
+.h13 { left: 220px; top: 150px; }
+.h14 { left: 315px; top: 160px; }
+.h15 { left: 30px; top: 190px; }
+.h16 { left: 95px; top: 185px; }
+.h17 { left: 175px; top: 190px; }
+.h18 { left: 250px; top: 190px; }
+.h19 { left: 325px; top: 205px; }
+.h20 { left: 55px; top: 225px; }
+.h21 { left: 125px; top: 230px; }
+.h22 { left: 205px; top: 225px; }
+.h23 { left: 280px; top: 235px; }
+.h24 { left: 90px; top: 265px; }
+.h25 { left: 160px; top: 260px; }
+.h26 { left: 235px; top: 265px; }
+.h27 { left: 305px; top: 270px; }
+.h28 { left: 125px; top: 300px; }
+.h29 { left: 195px; top: 300px; }
+.h30 { left: 265px; top: 305px; }
+
+
+/* Different animation timing */
+
+.h1 { animation-delay: .1s; }
+.h2 { animation-delay: .3s; }
+.h3 { animation-delay: .5s; }
+.h4 { animation-delay: .7s; }
+.h5 { animation-delay: .2s; }
+.h6 { animation-delay: .8s; }
+.h7 { animation-delay: .4s; }
+.h8 { animation-delay: 1s; }
+.h9 { animation-delay: .6s; }
+.h10 { animation-delay: .2s; }
+.h11 { animation-delay: 1.2s; }
+.h12 { animation-delay: .4s; }
+.h13 { animation-delay: .9s; }
+.h14 { animation-delay: .3s; }
+.h15 { animation-delay: 1.1s; }
+.h16 { animation-delay: .7s; }
+.h17 { animation-delay: .2s; }
+.h18 { animation-delay: .9s; }
+.h19 { animation-delay: .5s; }
+.h20 { animation-delay: 1.3s; }
+.h21 { animation-delay: .6s; }
+.h22 { animation-delay: 1s; }
+.h23 { animation-delay: .4s; }
+.h24 { animation-delay: .8s; }
+.h25 { animation-delay: .2s; }
+.h26 { animation-delay: 1.1s; }
+.h27 { animation-delay: .5s; }
+.h28 { animation-delay: .9s; }
+.h29 { animation-delay: .3s; }
+.h30 { animation-delay: 1.2s; }
+
+
+/* Opening text */
+
+.opening-content {
+
+    position: relative;
+
+    z-index: 10;
+
+    margin-top: -20px;
+
+    max-width: 600px;
+
+    padding: 20px;
+}
+
+
+.opening-small {
+
+    color: #ffb3c6;
+
+    letter-spacing: 2px;
+
+    font-size: 0.85rem;
+}
+
+
+.opening-content h1 {
+
+    font-family:
+        'Dancing Script',
+        cursive;
+
+    color: #fff;
+
+    font-size: 3rem;
+
+    margin: 10px 0;
+
+    text-shadow:
+        0 0 20px
+        rgba(255,71,126,0.8);
+}
+
+
+.opening-content p {
+
+    color: #ffb3c6;
+
+    line-height: 1.6;
+}
+
+
+/* Enter button */
+
+.enter-heart-btn {
+
+    margin-top: 20px;
+
+    padding: 16px 35px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,71,126,0.15);
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,71,126,0.4);
+
+    animation:
+        enterPulse 2s infinite;
+}
+
+
+@keyframes enterPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+
+/* Opening disappears */
+
+#opening-screen.opening-hide {
+
+    animation:
+        openingDisappear 1.3s forwards;
+}
+
+
+@keyframes openingDisappear {
+
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.2);
+        visibility: hidden;
+    }
+}
+
+
+/* =====================================================
+   PHOTO MEMORY SECTION
+===================================================== */
+
+#photo-section {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 4000;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #300012,
+            #050005 70%
+        );
+
+    overflow-y: auto;
+
+    padding:
+        70px 20px 40px;
+
+    text-align: center;
+}
+
+
+.photo-title span {
+
+    font-size: 3rem;
+}
+
+
+.photo-title h2 {
+
+    font-family:
+        'Dancing Script',
+        cursive;
+
+    font-size: 2.6rem;
+
+    color: var(--gold);
+
+    margin: 5px 0;
+}
+
+
+.photo-title p {
+
+    color: #ffb3c6;
+
+    line-height: 1.6;
+}
+
+
+/* Gallery */
+
+.photo-gallery {
+
+    width: 100%;
+
+    max-width: 850px;
+
+    margin: 30px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+.memory-photo {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    border: 2px solid
+        rgba(191,149,63,0.7);
+
+    background: #120007;
+
+    box-shadow:
+        0 0 20px
+        rgba(255,71,126,0.2);
+
+    transform:
+        rotate(
+            var(--tilt)
+        );
+
+    transition: 0.4s;
+}
+
+
+.memory-photo:nth-child(1) {
+    --tilt: -2deg;
+}
+
+.memory-photo:nth-child(2) {
+    --tilt: 2deg;
+}
+
+.memory-photo:nth-child(3) {
+    --tilt: -1deg;
+}
+
+.memory-photo:nth-child(4) {
+    --tilt: 2deg;
+}
+
+.memory-photo:nth-child(5) {
+    --tilt: -2deg;
+}
+
+.memory-photo:nth-child(6) {
+    --tilt: 1deg;
+}
+
+
+.memory-photo:hover {
+
+    transform:
+        scale(1.04)
+        rotate(0deg);
+
+    z-index: 5;
+}
+
+
+.memory-photo img {
+
+    width: 100%;
+
+    height: 240px;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+.photo-caption {
+
+    padding: 12px;
+
+    color: #fff;
+
+    font-weight: bold;
+
+    background:
+        rgba(0,0,0,0.65);
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* =====================================================
+   MOBILE PHOTO GALLERY
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .heart-tree {
+
+        transform:
+            scale(0.72);
+
+        margin-top: -70px;
+
+        margin-bottom: -70px;
+    }
+
+
+    .opening-content h1 {
+
+        font-size: 2.3rem;
+    }
+
+
+    .opening-content {
+
+        padding: 15px;
+
+        margin-top: -10px;
+    }
+
+
+    .photo-gallery {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 12px;
+    }
+
+
+    .memory-photo img {
+
+        height: 180px;
+    }
+
+
+    .photo-title h2 {
+
+        font-size: 2.2rem;
+    }
+}

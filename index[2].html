@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>En Thangooo... 👑</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= BACKGROUND ================= -->
+
+   <!-- ================= VIDEO BACKGROUND ================= -->
+<video id="videoBackground" autoplay muted loop playsinline>
+    <source src="background.mp4" type="video/mp4">
+</video>
+
+<div id="videoOverlay"></div>
+
+    <!-- ================= MUSIC ================= -->
+
+    <audio id="bgMusic" loop>
+        <source src="music/birthday-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicBtn" onclick="toggleMusic()">
+        🎵 Music
+    </button>
+
+
+    <!-- ================= PASSWORD SCREEN ================= -->
+
+    <div id="auth-screen">
+
+        <div class="heart-portal">
+
+            <div class="portal-heart">❤️</div>
+
+            <h2>
+                En heart galaxy kulla poga ready ah baby?
+            </h2>
+
+            <p>
+                Baby this is your first birthday after we love each other.
+                I want to give you some special words about you,
+                nee life long marakka koodathu chlm....
+
+                <br><br>
+
+                Ready to dive into my heart baby?
+
+                <br><br>
+
+                Konjam perusa pogum ellathaiyum adjust panni padi baby.
+
+                First konjam reasons unna na love panna aarambichathuku
+                ithula irunthu start pannuvom.
+
+                Enna code nu yosikkatha...
+                namma love sonna day tha enter and feel my love baby.
+
+                Paathutu call pannu.
+                I am eagerly waiting for you chlm ❤️
+            </p>
+
+            <input
+                type="password"
+                id="passcode"
+                maxlength="4"
+                placeholder="****"
+                inputmode="numeric"
+                autocomplete="off"
+            >
+
+            <div id="wrongCode">
+                Wrong code baby 😜
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <div id="container">
+
+        <!-- MAIN CARD -->
+
+        <div id="card-wrap" class="t-zoom">
+
+            <div id="badge">
+                WELCOME
+            </div>
+
+            <h1 id="title">
+                Hey Baby... ❤️
+            </h1>
+
+            <p id="desc">
+                Touch my heart to see how much I need you baby...
+            </p>
+
+        </div>
+
+
+        <!-- HEART -->
+
+        <div id="core-trigger" onclick="handleFlow()">
+
+            <div class="heart-orb">
+                ❤️
+            </div>
+
+            <small>
+                Touch my heart
+            </small>
+
+        </div>
+
+
+        <!-- NO BUTTON -->
+
+        <button id="noBtn" onclick="dodge()">
+            No
+        </button>
+
+
+        <!-- ================= GIFT ================= -->
+
+        <div id="mystery-gift" onclick="showCake()">
+            🎁🫀
+        </div>
+
+
+        <!-- ================= CAKE ================= -->
+
+        <div
+            id="cake-zone"
+            onpointermove="moveKnife(event)"
+            onclick="cutCake()"
+        >
+
+            <div id="knife"></div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="tier tier-2"></div>
+
+            <div class="tier tier-1"></div>
+
+            <p class="cake-message">
+                CUT YOUR ROYAL CAKE BABY! 🎂 ippothaikku adjuse panniko nerla aprm ah vangi tharan chlm 
+            </p>
+
+        </div>
+
+
+        <!-- ================= IAS SECTION ================= -->
+
+        <div id="ias-section">
+
+            <div class="ias-crown">
+                👑
+            </div>
+
+            <p class="ias-text-main">
+
+                Baby unnala mudiyum baby.
+                Nalla padi.
+
+                <br><br>
+
+                Naan irukkan.
+
+                En mama aasa patta maari
+                IAS aagu baby.
+
+                <br><br>
+
+                 Baby pattaiya kelappurom.
+                Nammadhan 🫂❤️
+
+            </p>
+
+            <button
+                class="btn-action"
+                onclick="showQuestions()"
+            >
+                Love You Chlm ❤️
+            </button>
+
+        </div>
+
+
+        <!-- ================= QUESTIONS ================= -->
+
+        <div id="question-box">
+
+            <div class="question-heart">
+                💗
+            </div>
+
+            <p id="q-text"></p>
+
+            <input
+                type="text"
+                id="answerInput"
+                placeholder="Type here baby..."
+                autocomplete="off"
+            >
+
+            <button
+                class="btn-action"
+                onclick="handleQ()"
+            >
+                Next ❤️
+            </button>
+
+        </div>
+
+
+    </div>
+    <!-- ================= PHOTO MEMORIES ================= -->
+
+<div id="photo-section">
+
+    <div class="photo-title">
+        <span>📸</span>
+
+        <h2>
+            Our Little Universe
+        </h2>
+
+        <p>
+            Some moments I wish I could
+            keep forever... ❤️
+        </p>
+    </div>
+
+
+    <div class="photo-gallery">
+
+        <div class="memory-photo">
+            <img src="images/photo1.jpg" alt="Our memory">
+            <div class="photo-caption">
+                Our Beginning ❤️
+            </div>
+        </div>
+
+        <div class="memory-photo">
+            <img src="images/photo2.jpg" alt="Our memory">
+            <div class="photo-caption">
+                That Smile 🥹
+            </div>
+        </div>
+
+        <div class="memory-photo">
+            <img src="images/photo3.jpg" alt="Our memory">
+            <div class="photo-caption">
+                My Favorite Person 💕
+            </div>
+        </div>
+
+        <div class="memory-photo">
+            <img src="images/photo4.jpg" alt="Our memory">
+            <div class="photo-caption">
+                Us 🫂
+            </div>
+        </div>
+
+        <div class="memory-photo">
+            <img src="images/photo5.jpg" alt="Our memory">
+            <div class="photo-caption">
+                One More Memory ❤️
+            </div>
+        </div>
+
+        <div class="memory-photo">
+            <img src="images/photo6.jpg" alt="Our memory">
+            <div class="photo-caption">
+                Forever? 💍
+            </div>
+        </div>
+
+    </div>
+
+
+    <button
+        class="btn-action"
+        onclick="continueAfterPhotos()"
+    >
+        One Last Surprise... 🎁
+    </button>
+
+</div>
+
+
+    <!-- ================= DELIVERY ================= -->
+
+    <div id="delivery-zone">
+
+        <div id="parrot" onclick="openScroll()">
+            🦜
+            <span>✉️</span>
+        </div>
+
+
+        <div id="scroll">
+
+            <div
+                id="scroll-content"
+                class="letter-content"
+            ></div>
+
+
+            <button
+                id="rewardBtn"
+                class="btn-action reward-button"
+                onclick="showRewards()"
+            >
+                Open Soulful Awards  given to my queen by me 🏆
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= AWARDS ================= -->
+
+    <div id="reward-zone">
+
+        <h2 class="award-heading">
+            The World Honors You 👑
+        </h2>
+
+        <div class="award-card">
+
+            <div id="aw-icon">
+                💎
+            </div>
+
+            <h3 id="aw-title">
+                Award
+            </h3>
+
+            <p id="aw-desc">
+                Description
+            </p>
+
+        </div>
+
+        <button
+            class="btn-action"
+            onclick="nextAward()"
+        >
+            Next Award for my princess 🫂✨
+        </button>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+<!-- ================= OPENING HEART TREE ================= -->
+
+<div id="opening-screen">
+
+    <div class="stars"></div>
+
+    <div class="heart-tree">
+
+        <div class="tree-glow"></div>
+
+        <!-- HEARTS -->
+        <span class="tree-heart h1">❤️</span>
+        <span class="tree-heart h2">💗</span>
+        <span class="tree-heart h3">💕</span>
+        <span class="tree-heart h4">💛</span>
+        <span class="tree-heart h5">💖</span>
+        <span class="tree-heart h6">💗</span>
+        <span class="tree-heart h7">💚</span>
+        <span class="tree-heart h8">💞</span>
+        <span class="tree-heart h9">💖</span>
+        <span class="tree-heart h10">❤️</span>
+        <span class="tree-heart h11">💕</span>
+        <span class="tree-heart h12">💗</span>
+        <span class="tree-heart h13">💜</span>
+        <span class="tree-heart h14">💖</span>
+        <span class="tree-heart h15">💕</span>
+        <span class="tree-heart h16">❤️</span>
+        <span class="tree-heart h17">💗</span>
+        <span class="tree-heart h18">💖</span>
+        <span class="tree-heart h19">💜</span>
+        <span class="tree-heart h20">💕</span>
+        <span class="tree-heart h21">💗</span>
+        <span class="tree-heart h22">💛</span>
+        <span class="tree-heart h23">💖</span>
+        <span class="tree-heart h24">💕</span>
+        <span class="tree-heart h25">❤️</span>
+        <span class="tree-heart h26">💗</span>
+        <span class="tree-heart h27">💖</span>
+        <span class="tree-heart h28">❤️</span>
+        <span class="tree-heart h29">💕</span>
+        <span class="tree-heart h30">💗</span>
+
+        <!-- TREE TRUNK -->
+        <div class="tree-trunk"></div>
+
+    </div>
+
+    <div class="opening-content">
+
+        <p class="opening-small">
+            ✨ A little universe made only for you chlm ✨
+        </p>
+
+        <h1>
+            For My Thangooo... 👑
+        </h1>
+
+        <p>
+            Every heart on this tree carries
+            a little piece of my love for you baby 💘 
+        </p>
+
+        <button
+            class="enter-heart-btn"
+            onclick="enterHeart()"
+        >
+            Enter My Heart thangooo 🫀
+        </button>
+
+    </div>
+
+</div>
+</html>
